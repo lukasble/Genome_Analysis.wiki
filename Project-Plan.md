@@ -13,7 +13,7 @@ The following page is dedicated for the project plan from 3/4 to 25/5 - 2025. It
 
 1. Goal of the Project
 
-The aim of this project is to try to recreate the key results from the article "Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”", written by J. Cameron Thrash et al. The purpose of their study was to construct genome of bacterioplankton in areas where there are low levels of oxygen. The data collected from their samples will be used to be a part of a pipeline to reproduce the results of the study. Because of the large size of data only a part of it will be used in this project. This is because Uppmax is used to store the data and has limited storage. Therefore, the bash scripts of how the data has been processed will be uploaded to the repository. The final goal is to deepen the understanding of metabolic and ecological roles of bacterioplankton in hypoxic sea environments. 
+The aim of this project is to try to recreate the key results from the article "Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”", written by J. Cameron Thrash et al. The purpose of their study was to construct genomes of bacterioplankton in areas where there are low levels of oxygen. The data collected from their samples will be used as part of a pipeline to reproduce the results of the study. Because of the large size of data only a part of it will be used in this project. This is because Uppmax is used to store the data and has limited storage. Therefore, the bash scripts of how the data has been processed will be uploaded to the repository. The final goal is to deepen the understanding of metabolic and ecological roles of bacterioplankton in hypoxic sea environments. 
 
 2. Article Summary
 
@@ -52,8 +52,6 @@ Short read sequences are assembled into longer sequences as part of the reconstr
 
 To test assembly quality, software like QUAST can be used with or without reference and can accept multiple assemblies. MUMerplot can be used to compare different assemblies.
 
-Trinity is a software that can be used for RNA assembly. The program can take quite some time to run (5,5h).
-
 (Before assembly, it might be useful to use FastQC to assess the quality of the reads in the data. Parts may have to be removed which are not good enough. Trimmomatic can be used remove adapters or low quality base-calls from the read, however the data for DNA should already be trimmed.)
 
 25/4 Binning:
@@ -79,7 +77,7 @@ HTSeq and featureCounts can be used to count reads that map on genomic features,
 
 20/5 Phylogeny:
 
-Construction of phylogenetic trees to determine evolutionary relationships between the constructed genomes. For construction of trees, tools such as GTDB-Tk can be used (works well will meta-genome assembled genomes.
+Construction of phylogenetic trees to determine evolutionary relationships between the constructed genomes. For construction of trees, tools such as GTDB-Tk can be used (works well with metagenome-assembled genomes).
 
 IGV or ACT can be used for visualisation of the results.
 
@@ -89,7 +87,7 @@ Documentation of methods and results in the Github wiki. A log can be used for d
 
 28/5 Project Presentation:
 
-Finals presentation of the project and the results.
+Final presentation of the project and the results.
 
 5. Data overview
 
