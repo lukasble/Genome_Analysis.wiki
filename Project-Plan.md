@@ -103,23 +103,24 @@ Storage location of the input data in Uppmax:
 
 Local map of folder structure:
 
+```
 📁 genome_analyses/
-├── analyses
-│   ├── 01_preprocessing
-│   │   ├── trimming_software
-│   │   ├── fastqc_raw
+├── 📁analyses
+│   ├── 📁01_preprocessing
+│   │   ├── 📁trimming_software
+│   │   ├── 📁fastqc_raw
 │   │   │   └── (fastqc_report.txt)
-│   │   └── fastqc_trim
+│   │   └── 📁fastqc_trim
 │   │       └── (fastqc_report.txt)
-│   ├── 02_genome_assembly
+│   ├── 📁02_genome_assembly
 │   │   ├── (assembly_softwareA_settingsX)
 │   │   └── (assembly_softwareB_settingsX)
-│   └── 03_structural_annotation
+│   └── 📁03_structural_annotation
 │       └── (annotation_software_settingsX)
-├── code
+├── 📁code
 │   ├── (script.sh)
-├── data
-    ├── metadata
-    ├── raw_data
-    └── trimmed_data
-
+├── 📁data
+    ├── 📁metadata
+    ├── 📁raw_data
+    └── 📁trimmed_data
+```
