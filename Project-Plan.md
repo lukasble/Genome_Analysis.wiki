@@ -13,7 +13,7 @@ The following page is dedicated for the project plan from 3/4 to 25/5 - 2025. It
 
 1. Goal of the Project
 
-The aim of this project is to try to recreate the key results from the article "Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”", written by J. Cameron Thrash et al. The purpose of their study was to construct genome of bacterioplankton in areas where there are low levels of oxygen. The data collected from their samples will be used to be a part of a pipeline to reproduce the results of the study. Because of the large size of data only a part of it will be used in this project. This is because Uppmax is used to store the data and has limited storage.
+The aim of this project is to try to recreate the key results from the article "Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”", written by J. Cameron Thrash et al. The purpose of their study was to construct genome of bacterioplankton in areas where there are low levels of oxygen. The data collected from their samples will be used to be a part of a pipeline to reproduce the results of the study. Because of the large size of data only a part of it will be used in this project. This is because Uppmax is used to store the data and has limited storage. Therefore, the bash scripts of how the data has been processed will be uploaded to the repository. The final goal is to deepen the understanding of metabolic and ecological roles of bacterioplankton in hypoxic sea environments. 
 
 2. Article Summary
 
@@ -39,7 +39,7 @@ Notes: Once a work session is started, it is optimal that it is completed before
 
 4. Work Session details and software
 
-Note: Software usage will be determined during the project since it may facilitate the project when the TAs have experience with software during the work sessions. Since this is a metagenomic assembly study, software which are customized for this may be preferable. 
+Notes: Software usage will be determined during the project since it may facilitate the project when the TAs have experience with software during the work sessions. Since this is a metagenomic assembly study, software which are customized for this may be preferable. Most of the analyses will be run on the cluster within Uppmax. Symbolic links (ln -s) will be used to reference the raw data files from the shared directory and copying large files into the home directory in Uppmax will be avoided. Smaller files like metadata and some result files may be uploaded later.  
 
 03/4 Project Plan:
 
@@ -52,7 +52,9 @@ Short read sequences are assembled into longer sequences as part of the reconstr
 
 To test assembly quality, software like QUAST can be used with or without reference and can accept multiple assemblies. MUMerplot can be used to compare different assemblies.
 
-(Before assembly, it might be useful to use FastQC to assess the quality of the reads in the data. Parts may have to be removed which are not good enough. Trimmomatic can be used remove adapters or low quality base-calls from the read, however the data should already be trimmed.)
+Trinity is a software that can be used for RNA assembly. The program can take quite some time to run (5,5h).
+
+(Before assembly, it might be useful to use FastQC to assess the quality of the reads in the data. Parts may have to be removed which are not good enough. Trimmomatic can be used remove adapters or low quality base-calls from the read, however the data for DNA should already be trimmed.)
 
 25/4 Binning:
 
@@ -61,7 +63,7 @@ Assembled sequences are grouped into genomes based on similarities. A tool for b
 
 28/4 Bin quality + assessment annotation: 
 
-Evaluation of completeness and contamination of bins can be done with CheckM.
+Evaluation of completeness and contamination of bins can be done with CheckM and can take some time to run (2h).
 
 Annotating genes and prediction of functions can be done with Prokka which combines different tools for prokayotic annotation or EggNOGmapper (Useful with all organisms) (there is also BRAKER, which is useful for eukaryotes). 
 
@@ -93,6 +95,31 @@ Finals presentation of the project and the results.
 
 Data type of the raw input data: Paired-end Illumina short reads of DNA and RNA (FastQ).
  
-Storage location of the input data in Uppmax: - 
+Storage location of the input data in Uppmax: 
 
-Map of folder structure: -
+/proj/uppmax2025-3-3/Genome_Analysis/3_Thrash_2017/DNA_trimmed
+
+/proj/uppmax2025-3-3/Genome_Analysis/3_Thrash_2017/RNA_untrimmed
+
+Local map of folder structure:
+
+📁 genome_analyses/
+├── analyses
+│   ├── 01_preprocessing
+│   │   ├── trimming_software
+│   │   ├── fastqc_raw
+│   │   │   └── (fastqc_report.txt)
+│   │   └── fastqc_trim
+│   │       └── (fastqc_report.txt)
+│   ├── 02_genome_assembly
+│   │   ├── (assembly_softwareA_settingsX)
+│   │   └── (assembly_softwareB_settingsX)
+│   └── 03_structural_annotation
+│       └── (annotation_software_settingsX)
+├── code
+│   ├── (script.sh)
+├── data
+    ├── metadata
+    ├── raw_data
+    └── trimmed_data
+
