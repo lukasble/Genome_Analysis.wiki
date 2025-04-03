@@ -1,4 +1,4 @@
-The following page is dedicated for the project plan from 3/4 to 25/5 - 2025. It will mark deadlines and briefly describe work through out the course (Genome Analysis). The project details and plan will be uploaded to Github for documentation.
+The following page is dedicated for the project plan from 3/4 to 25/5 - 2025. It will mark deadlines and briefly describe work through out the project. The project details and plan will be uploaded to Github for documentation.
 
 
 |Table of contents:|
@@ -13,7 +13,7 @@ The following page is dedicated for the project plan from 3/4 to 25/5 - 2025. It
 
 1. Goal of the Project
 
-The aim of this project is to try to recreate the key results from the article "Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”", written by J. Cameron Thrash et al. The purpose of their study was to construct genomes of bacterioplankton in areas where there are low levels of oxygen. The data collected from their samples will be used as part of a pipeline to reproduce the results of the study. Because of the large size of data only a part of it will be used in this project. This is because Uppmax is used to store the data and has limited storage. Therefore, the bash scripts of how the data has been processed will be uploaded to the repository. The final goal is to deepen the understanding of metabolic and ecological roles of bacterioplankton in hypoxic sea environments. More goals will be added here during the project, such as (maybe) difference in hypoxic and anoxic environments. 
+The aim of this project is to try to recreate the key results from the article "Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”", written by J. Cameron Thrash et al. The purpose of their study was to construct genomes of bacterioplankton in areas where there are low levels of oxygen. The data collected from their samples will be used as part of a pipeline to reproduce the results of the study. Because of the large size of data only a part of it will be used in this project. This is because Uppmax is used to store the data and has limited storage. Therefore, mostly only the bash scripts of how the data has been processed will be uploaded to the repository. The final goal is to deepen the understanding of metabolic and ecological roles of bacterioplankton in hypoxic sea environments. More goals will be added here during the project, such as (maybe) difference in hypoxic and anoxic environments. 
 
 
 2. Article Summary
@@ -41,7 +41,7 @@ Notes: Once a work session is started, it is optimal that it is completed before
 
 4. Work Session Details and Software
 
-Notes: Some software usage will be determined during the project since it may facilitate the project when the TAs have experience with software during the work sessions. Since this is a metagenomic assembly study, software which are customized for this may be preferable. Most of the analyses will be run on the cluster within Uppmax. Symbolic links (ln -s) will be used to reference the raw data files from the shared directory and copying large files into the home directory in Uppmax will be avoided. Smaller files like metadata and some result files may be uploaded later.  
+Notes: Some software usage will be determined during the project since it may facilitate the project when the TAs have experience with software during the work sessions. Since this is a metagenomic assembly study, software which are customized for this may be preferable. Most of the analyses will be run on the cluster within Uppmax.
 
 03/4 Project Plan:
 
@@ -50,7 +50,7 @@ The plan will be finished and uploaded to Github by the date. It will define aim
 
 10/4 Quality assessment and Assembly:
 
-Before assembly, it might be useful to use FastQC to assess the quality of the reads in the data. Parts may have to be removed which are not good enough. Trimmomatic can be used remove adapters or low quality base-calls from the read, however the data for DNA should already be trimmed.
+Before assembly, it will be useful to use software FastQC to assess the quality of the reads in the data. Parts may have to be removed which are not good enough. Trimmomatic can be used remove adapters or low quality base-calls from the read, however the data for DNA should already be trimmed.
 
 FastQC will be used to check the quality on the DNA reads. It will also be used on the RNA reads since those are untrimmed. Once the reads have been trimmed with Trimmomatic, FastQC will be used again to assess the quality of the final RNA reads. 
 
@@ -72,7 +72,7 @@ Annotating genes and prediction of functions can be done with Prokka which combi
 
 02/5 Phylogeny:
 
-Construction of phylogenetic trees to determine evolutionary relationships between the constructed genomes. For construction of trees, tools such as GTDB-Tk can be used (works well with metagenome-assembled genomes).
+Construction of phylogenetic trees will determine evolutionary relationships between the constructed genomes. For construction of trees, tools such as GTDB-Tk can be used (works well with metagenome-assembled genomes).
 
 IGV or ACT can be used for visualisation of the results and will probably be tested for this purpose, but otherwise R is an option. 
 
@@ -80,7 +80,7 @@ IGV or ACT can be used for visualisation of the results and will probably be tes
 
 It is preferable that annotating and phylogeny is finished before RNA Mapping since it will give insight in what genes/functions are involved in specific pathways. Phylogeny will give further insight in who (what organism) is doing what.
 
-Mapping of RNA reads to genome bins for analysis of gene expression, which will facilitate identification of active metabolic pathways, can be done with BWA (DNA and bacterial RNA) and It maps reads against assembled genomes. (STAR is a fast RNA-sequence read mapper, which also is an option for Eukaryotic RNA). 
+Mapping of RNA reads to genome bins for analysis of gene expression, which will facilitate identification of active metabolic pathways, can be done with BWA (DNA and bacterial RNA) and it maps reads against assembled genomes (STAR is an option for Eukaryotic RNA). 
 
 For post mapping, SAMtools provide utilities such as sorting, merging etc.
 
@@ -105,7 +105,7 @@ Storage location of the input data in Uppmax:
 
 /proj/uppmax2025-3-3/Genome_Analysis/3_Thrash_2017/RNA_untrimmed
 
-Note: These will be soft-linked to the local repository "Genome_Analyses"
+Note: These will be linked to the local repository "Genome_Analyses". Symbolic links (ln -s) will be used to reference the raw data files from the shared directory and copying large files into the home directory in Uppmax will be avoided. Smaller files like metadata and some result files may be uploaded later.  
 
 Map of local repository folder structure:
 (The folder "code" will be the folder mainly pushed on Github)
