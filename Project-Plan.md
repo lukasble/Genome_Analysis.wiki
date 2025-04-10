@@ -68,7 +68,7 @@ Assembled sequences are grouped into genomes based on similarities. A tool for b
 
 Evaluation of completeness and contamination of bins can be done with CheckM and can take some time to run (2h).
 
-Annotating genes and prediction of functions can be done with Prokka which combines different tools for prokayotic annotation (or EggNOGmapper can be useful with all organisms and for deeper analysis, as it can reveal pathways). 
+Annotating genes and prediction of functions can be done with Prokka which combines different tools for prokayotic annotation (or EggNOGmapper can be useful with all organisms and for deeper analysis, as it can reveal KEGG pathways). 
 
 02/5 Phylogeny:
 
