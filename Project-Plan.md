@@ -13,7 +13,7 @@ The following page is dedicated for the project plan from 3/4 to 25/5 - 2025. It
 
 1. Goal of the Project
 
-The aim of this project is to try to recreate the key results from the article "Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”", written by J. Cameron Thrash et al. The purpose of their study was to construct genomes of bacterioplankton in areas where there are low levels of oxygen. The data collected from their samples will be used as part of a pipeline to reproduce the results of the study. Because of the large size of data only a part of it will be used in this project. This is because Uppmax is used to store the data and has limited storage. Therefore, mostly only the bash scripts of how the data has been processed will be uploaded to the repository. The final goal is to deepen the understanding of metabolic and ecological roles of bacterioplankton in hypoxic sea environments. More goals will be added here during the project, such as (maybe) difference in hypoxic and anoxic environments. 
+The aim of this project is to try to recreate the key results from the article "Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”", written by J. Cameron Thrash et al. The purpose of their study was to construct genomes of bacterioplankton in areas where there are low levels of oxygen. The data collected from their samples will be used as part of a pipeline to reproduce the results of the study. Because of the large size of data only a part of it will be used in this project. This is because Uppmax is used to store the data and has limited storage, but also because the time spent with computations would take too long. Therefore, mostly only the bash scripts of how the data has been processed will be uploaded to the repository. The final goal is to deepen the understanding of metabolic and ecological roles of bacterioplankton in hypoxic sea environments. More goals will be added here during the project, such as (maybe) difference in hypoxic and anoxic environments. 
 
 
 2. Article Summary
@@ -50,7 +50,7 @@ The plan will be finished and uploaded to Github by the date. It will define aim
 
 10/4 Quality assessment and Assembly:
 
-Before assembly, it will be useful to use software FastQC to assess the quality of the reads in the data. Parts may have to be removed which are not good enough. Trimmomatic can be used remove adapters or low quality base-calls from the read, however the data for DNA should already be trimmed.
+Before assembly, it will be useful to use software FastQC to assess the quality of the reads in the data. Bases may have to be removed which are not good enough. Trimmomatic can be used remove adapters or low quality base-calls from the read, however the data for DNA should already be trimmed.
 
 FastQC will be used to check the quality on the DNA reads. It will also be used on the RNA reads since those are untrimmed. Once the reads have been trimmed with Trimmomatic, FastQC will be used again to assess the quality of the final RNA reads. 
 
@@ -68,7 +68,7 @@ Assembled sequences are grouped into genomes based on similarities. A tool for b
 
 Evaluation of completeness and contamination of bins can be done with CheckM and can take some time to run (2h).
 
-Annotating genes and prediction of functions can be done with Prokka which combines different tools for prokayotic annotation (or EggNOGmapper can be useful with all organisms, but Prokka will be the main software used). 
+Annotating genes and prediction of functions can be done with Prokka which combines different tools for prokayotic annotation (or EggNOGmapper can be useful with all organisms and for deeper analysis, as it can reveal pathways). 
 
 02/5 Phylogeny:
 
