@@ -39,26 +39,82 @@ Note: Only the code folder is currently uploaded to Github. See the projectplan 
 # Software Setup
 
 **FastQC**:
+
 The first software used is called FastQC and is used to evaluate the quality of the reads. The reads were created with Illumina and are short paired ends reads. FastQC provides a detailed report on quality aspects of the reads as it reads raw FASTQ files. There is quality score (ASCII) in the FastQ files, as each base in the sequence is represent by a sign such as "*","+" or "!" etc, in a separate part of the file. The symbols represents a numeric value, for example "!" has an ASCII value of 33 which translate in Phred score to 0. A Phred score of 0 is a very low confidence and is uncertain to be sequenced correctly. FastQC do this and more evaluations as for example checking for adapter contamination (common in short reads). This is important for the next step as the RNA reads have not been trimmed and before that the reads have to through the evaluation to remove uncertain regions. The DNA reads were already trimmed which should lead to good quality results with FastQC but are checked anyway as a quality control. 
 
-Trimmomatic:
-The next step is to remove
+**Trimmomatic**:
 
-FastQC: again
+The next step is to clean up the uncertain regions from the FastQ file. The low-quality regions are identified by the based on the Phred quality score and analyse the quality by using a window of (your choice) 4 bases. The software calculates the average Phred score in that window and the average score is calculated over the sequence as the window "slides" over it. If the average quality score is below a threshold is trims the read from that point. It is possible to specify how much should be removed (100 bases for example). The software also removes adapters that are still present in the reads and can discard reads that have been trimmed that do not reach a certain length, like for example 50 bases.  
 
-Megahit assembly
+**FastQC** (again):
 
-bwa_map_dna_reads
+It is recommended to run FastQC again to check if the results from Trimmomatic are valid.
 
-generate_depth file
+**Megahit** assembly:
 
-metabat binning
+The assembly with Megahit do the assembling based on overlapping sequences between reads called k-mers. The k-mers form a the Bruijn graph where the k-mers works like nodes and the edges are the overlaps between the k-mers. The k stands for the length of the k-mer sequence. There are multiple ways to remove errors like: Tip Removal - Dead end branches are removed, Bubble Removal - Merging of parallel paths, Chimeric - Path Removal - Paths which are incorrectly connected are removed. Megahit uses multiple sizes of k-mers by starting with a small size and increasing to a larger size. The small k-mers are meant to capture highly repetitive regions and the larger size will reduce false connections. By combining different k-mers sizes, the algorithm balances sensitivity and accuracy in the assembly. 
 
-checkm quality of binning
+**BWA DNA-mapping**:
 
-prokka annotation
+The next step was to map the DNA reads from the data to the assembled contigs, allowing for calculation of coverage for each contig. This facilitates the binning in the next step as the software Metabat can use the coverage to differentiate between species in the metagenome. The coverage can give indications of what contigs belong to the same genome, as contigs from the same genome will have similar coverage patterns. BWA creates an index to the reference genome that is used to map the reads to the contigs (the reads are split into smaller fragments called "seeds"). Reads are aligned based on the best match. The raw data collected contained two samples allowing calculations of coverage for both samples.
+
+Coverage calculation:
+
+A genome contains 5000 bp and from a sample, 50 000 reads are produced:
+each read is 500 bp, then the total bases sequenced are: 50 000 x 500 = 25 000 000.
+The average coverage is: 25 000 000 (total bases sequenced) / 5000 (genome) = 5000X (reads).
+
+The two BAM files were merged into a single one, combining the coverage from both samples that can be used by Metabat for improved binning. The file .bam.bai is an idexed file used for fast access to the BAM file making running software analyses faster. 
+
+settings:
+BWA-MEM is used in alignment, optimized for short reads (like illuimina)
+samtools sort map reads by their genomic position and saves them as a BAM file
+
+**generate depth file**:
+
+The BAM file generated from the mapped reads is used to generate the depth file that will be used by Metabat for binning. Metabat will use the information from this file to group contigs with similar coverage to the bins. 
+
+**Metabat binning**:
+
+Metabat will start by analyzing the coverage from the depth file that was generated and identify contigs from the assembly with similar coverage. For example if contig 1 has a coverage of 20X and contig 2 has 19X, then those contigs may belong to the same genome. Metabat will also analyse sequence composition by GC content (percentage of G and C bases) and tetranucleotide frequencies (species will have different patterns due to unique genomes), which will be used as feature in the clustering. The similarity score between contigs can be calculated by Pearson correlation/Coverage similarity and contigs with similar tetranucleotides frequencies are given a higher score. Example: Pearson correlation + Tetranucleotider similarity = similarity score. Each contig starts in a separate bin and then merges bins based on similarity (score). Contigs that do not fit well into their bin can be moved. Metabad creates a seperate output for each bin and each bin is a collection of contigs that are likely from the same species. Metabat does not rely on databases and is effective for metagenomes and novel sequences. 
+
+settings: Metabat has 2 binning algorithms? find out: 1:simpler, 2: improved.
+  
+
+**checkm** quality of binning:
+
+**Prokka** annotation:
+
+"bin.62.fa"
+"bin.36.fa"
+"bin.11.fa"
+"bin.20.fa"
+"bin.9.fa"
+"bin.5.fa"
+"bin.49.fa"
+"bin.22.fa"
+"bin.31.fa"
+"bin.2.fa"
+"bin.54.fa"
+"bin.13.fa"
+"bin.12.fa"
+"bin.10.fa"
+
+Completeness ≥ 80% and Contamination ≤ 10%
 
 finally, GTDB-Tk for phylogeny 
 
+Extra analyses:
 
+Metabolic pathways eggnog mapper
+
+Abundance 
+
+bwa DNA mapping again to the bins
+
+The bins has to be aligned to each sample (since the have been mixed)
+
+samtools flagstat tells you how many reads aligned to which bin
+
+Find out which of the raw data was taken from which location, online
 
