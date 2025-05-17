@@ -81,9 +81,29 @@ Metabat will start by analyzing the coverage from the depth file that was genera
 settings: Metabat has 2 binning algorithms? find out: 1:simpler, 2: improved.
   
 
-**checkm** quality of binning:
+**CheckM** quality of binning:
+
+CheckM is a tool used for assessing the quality of assembled genomes. It will be primarily used to evaluate the completeness and contamination of the genome bins. The completeness tells us what percentage of a genome that is represented in a bin and contamination inform us how much of the bin that is contaminated with sequences from other genomes. Checkm uses marker genes that are specific for the predicted lineage of each bin. Marker genes are highly conserved genes and are expected to exist in all members of a species. 
+
+
+Completeness = (Detected Marker Genes/ Expected Marker Genes) * 100
+
+
+Contamination = (Extra Marker Genes/ Expected Marker Genes) * 100
+
+
+If a should have 100 marker genes but has 120 (with duplicates), then the contamination will be 20%. These quality measures ensures that only bins of relative good quality are used, for a more accurate analysis. Bins with metrics of high completeness and low contamination are optimal to avoid incorrect biological interpretations. 
 
 **Prokka** annotation:
+
+Prokka (Prokaryotic Genome Annotation Pipeline) is a software designed to quickly annotate prokaryotic genomes (also archaeal and viral genomes). It uses the fasta file from the genome assembly and annotates gene predictions, functional annotation and genome features. In this project it uses the files generated with the bins and for further analysis only the bins which meet the following criteria will be used:
+
+
+Completeness ≥ 80% and Contamination ≤ 10%
+
+
+The following bins were used for the rest of the analysis:
+
 
 "bin.62.fa"
 "bin.36.fa"
@@ -100,17 +120,25 @@ settings: Metabat has 2 binning algorithms? find out: 1:simpler, 2: improved.
 "bin.12.fa"
 "bin.10.fa"
 
-Completeness ≥ 80% and Contamination ≤ 10%
+Each of these bins are a separate genome sequence and works as the input in the program (14 in total). Prokka extracts the sequence from the input file and uses "Prodigal", which is a fast gene prediction tool to find Open Reading Frames (ORFs) and predict the protein-coding genes. Aragorn is used to detect tRNAs and RNAmmer or Barrap is used for rRNAs (16s, 23s, 5s rRNAS). Infernal is used for detection of non-coding RNAs. Prokka uses multiple databases to match the predicted protein sequence against, such as UniProt, HAMAP, TIGRFAM, Pfam, RefSeq. The most reliable annotations from the databases are saved in several output files (.gff, .faa etc) for all the predicted proteins.  
 
-finally, GTDB-Tk for phylogeny 
+
+**GTDB-Tk** phylogeny: 
+
+GTDB-Tk stands for Genome Taxonomy Database Toolkit and is used for classifying genomes and phylogeny using the Genome Taxonomy Database (GTDB). The tool places the genome bins in a standardized phylogenetic framework. It determines the taxonomic classification of the bins based on its database and constructs a phylogenetic tree by using standardized marker genes. The marker genes works as previously described in CheckM and only the high confidence markers are used for classification. The marker genes that are extracted are used to align to a pre-computed GTDB reference and conserved regions are aligned with hidden Markov models. Regions that are poorly aligned are removed. The genomes get inserted into a tree with tools such as FastTree or pplacer, by aligning the marker genes into a pre-computed GTDB reference tree. GTDB-Tk assings taxonomic classification based on each genomes' position in the tree. The standardized GTDB taxonomy follow: Domain > Phylum > Class > Order > Family > Genus > Species. The output files are .tree files that show a complete phylogenetic tree (placement of the genome bins), a .calssification
+file which shows the taxonomic classification for each genome bin and a .summary files that shows some metrics like completeness, contamination etc. 
+
+**BWA RNA Mapping**
+
+**HTSeq**
 
 Extra analyses:
 
-Metabolic pathways eggnog mapper
+**Eggnog Mapper** for Metabolic Pathways:
 
-Abundance 
+**BWA DNA Mapping** for abundance analysis:
 
-bwa DNA mapping again to the bins
+The abundance analysis is performed to quantify the relative abundance of microbial genomes. The same 14 selected previous bins are used here to do the read mapping. The proportion of reads that map to each bin shows the abundance of that genome within the sample. The analysis starts by aligning the DNA reads to the genome bins using BWA and this is done separately with each sample to each bin. How many reads that align to each bin is calculated and for each bin in each sample, the following values are calculated: Total Reads (In the sample), Mapped reads (amount of reads that are aligned to the sequence in a bin) and mapped percentage (Mapped Reads/ Total Reads). The proportion of mapped reads in each bin gives an indication of the relative abundance in each sample. Higher percent of mapped reads to a bin suggest that the genome is more abundant in that sample. Factors that can affect the quality of the mapping: Bin completeness, bin contamination, genome complexity, sequencing error and unrepresented genomes.    
 
 The bins has to be aligned to each sample (since the have been mixed)
 
