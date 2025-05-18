@@ -32,7 +32,10 @@ Note: Only the code folder is currently uploaded to Github. See the projectplan 
 - **QUAST** – Assembly quality control
 - **BWA + SAMtools** – Mapping the reads to contigs
 - **MetaBAT** – genome binning (upcoming)
-- **Prokka**
+- **Prokka** - Annotation
+- **GTDB-Tk** - Phylogenetic Tree
+- **HTSeq** - 
+
 
 **The first step** Is to obtain the data on a large server with a lot of memory. Next, soft link the collected DNA and RNA sequences from the shared common space to your personal space. It can look like this (Uppmax): "ln -s /proj/uppmax2025-3-3/Genome_Analysis/3_Thrash_2017/DNA_trimmed raw_data/" and it facilitates working with large files without taking up your personal space on the server. The same should be done with the map RNA_untrimmed data. When using a server make sure that memory for file size is not a problem and the software under "Tools used" are avaliable.
 
@@ -56,7 +59,7 @@ The assembly with Megahit do the assembling based on overlapping sequences betwe
 
 **BWA DNA-mapping**:
 
-The next step was to map the DNA reads from the data to the assembled contigs, allowing for calculation of coverage for each contig. This facilitates the binning in the next step as the software Metabat can use the coverage to differentiate between species in the metagenome. The coverage can give indications of what contigs belong to the same genome, as contigs from the same genome will have similar coverage patterns. BWA creates an index to the reference genome that is used to map the reads to the contigs (the reads are split into smaller fragments called "seeds"). Reads are aligned based on the best match. The raw data collected contained two samples allowing calculations of coverage for both samples.
+The next step was to map the DNA reads from the data to the assembled contigs, allowing for calculation of coverage for each contig. This facilitates the binning in the next step as the software Metabat can use the coverage to differentiate between species in the metagenome. The coverage can give indications of what contigs belong to the same genome, as contigs from the same genome will have similar coverage patterns. Burrows-Wheeler Aligner (BWA) creates an index to the reference genome that is used to map the reads to the contigs (the reads are split into smaller fragments called "seeds"). Reads are aligned based on the best match. The raw data collected contained two samples allowing calculations of coverage for both samples.
 
 Coverage calculation:
 
@@ -130,13 +133,19 @@ file which shows the taxonomic classification for each genome bin and a .summary
 
 **BWA RNA Mapping**
 
+In this step, BWA is used to map RNA-Seq reads against the the assembled metagenomic bins. This is done to help understand which of the genomes that are actively transcribed,  indicating activity and metabolic functionality through expression. BWA Prepares the reference genomes by indexing them, which allows BWA to align efficiently. BWA searches for the longest precise matches between the RNA and the reference genome (bins). These matches then form "seeds", which are used for alignment. In regions where the seed matches are ambiguous, the local alignment can be optimized with Smith-Waterman algorithm. The mapped reads are in output format of BAM files and also as an indexing file for fast access. 
+
 **HTSeq**
+
+HTSeq-Count is used for counting reads mapped to genomic features and is a tool typically for RNA-Seq analysis. It takes the BAM files generated from the mapped RNA alignment and the GFF file from Prokka, and the script specifically uses Coding DNA Sequences (CDS) to count reads mapped to them. For each mapped read in the BAM file, HTSeq checks if the read overlaps with a CDS in the GFF file. The reads is assigned to the CDS if it overlaps with it and the read is only counted once. There are multiple modes for counting such as "union", when a read is counted if it overlap any part of a CDS and other modes such as if the read is counted only if it completely overlaps a CDS. The output is a simple text file where each line contain the CDS ID and the number of reads mapped to that gene. It directly quantifies the number of RNA reads that are expressed by the gene from the genome. 
 
 Extra analyses:
 
 **Eggnog Mapper** for Metabolic Pathways:
 
-**BWA DNA Mapping** for abundance analysis:
+The software tool EggNOG (Evolutionary, Genealogy of Genes: Non-supervised Orthologous Groups) is used for functional annotation of genes and the tool can be used for metabolic pathways (linking genes to known pathways), functional annotation and orthology detection. It takes FAA files from Prokka as input, as it contains the sequences representing the CDS of the genome. Eggnog mapper matches each protein against the Eggnog database. It finds the closest orthologous groups from the database as they represent group of proteins with similar functions. For each protein, KEGG pathways can be identified using KEGG orthology links for the metabolic pathway analysis. For each annotated protein, it assigned a KEGG Pathway ID (linking the protein to metabolic pathways) and EC numbers (describing its enzymatic function). This information is very useful in constructing a metabolic network to the organisms present in the samples. The output file is in .annotations format and contains: Protein ID, EggNOG Orthologous Group, Functional Categories, KEGG Pathway IDs, EC Numbers and Description.
+
+**BWA DNA Mapping** for Abundance Analysis:
 
 The abundance analysis is performed to quantify the relative abundance of microbial genomes. The same 14 selected previous bins are used here to do the read mapping. The proportion of reads that map to each bin shows the abundance of that genome within the sample. The analysis starts by aligning the DNA reads to the genome bins using BWA and this is done separately with each sample to each bin. How many reads that align to each bin is calculated and for each bin in each sample, the following values are calculated: Total Reads (In the sample), Mapped reads (amount of reads that are aligned to the sequence in a bin) and mapped percentage (Mapped Reads/ Total Reads). The proportion of mapped reads in each bin gives an indication of the relative abundance in each sample. Higher percent of mapped reads to a bin suggest that the genome is more abundant in that sample. Factors that can affect the quality of the mapping: Bin completeness, bin contamination, genome complexity, sequencing error and unrepresented genomes.    
 
