@@ -8,20 +8,21 @@ The following page is dedicated for the project plan from 3/4 to 25/5 - 2025. It
 |3. Overview of Work Sessions|
 |4. Work Session Details and Software|
 |5. Data Overview|
+|6. Reproducibility|
 
 
 
-1. Goal of the Project
+# 1. Goal of the Project
 
-The aim of this project is to try to recreate the key results from the article "Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”", written by J. Cameron Thrash et al. The purpose of their study was to construct genomes of bacterioplankton in areas where there are low levels of oxygen. The data collected from their samples will be used as part of a pipeline to reproduce the results of the study. Because of the large size of data only a part of it will be used in this project. This is because Uppmax is used to store the data and has limited storage, but also because the time spent with computations would take too long. Therefore, mostly only the bash scripts of how the data has been processed will be uploaded to the repository. The final goal is to deepen the understanding of metabolic and ecological roles of bacterioplankton in hypoxic sea environments. More goals will be added here during the project, such as (maybe) difference in hypoxic and anoxic environments. 
+The aim of this project is to try to recreate the key results from the article "Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”", written by J. Cameron Thrash et al. The purpose of their study was to construct genomes of bacterioplankton in areas where there are low levels of oxygen. The data collected from their samples will be used as part of a pipeline to reproduce the results of the study. Because of the large size of data only a part of it will be used in this project. This is because Uppmax is used to store the data and has limited storage, but also because the time spent with computations would take too long. Therefore, mostly only the bash scripts of how the data has been processed will be uploaded to the repository. The final goal is to deepen the understanding of metabolic and ecological roles of bacterioplankton in anoxic and hypoxic sea environments, by <REPRODUCING THE RESULTS??>. The project will also try to extend the analysis to include an abundance analysis and a metabolic pathway analysis to compare the difference of the samples from an anoxic and hypoxic environment.   
 
 
-2. Article Summary
+# 2. Article Summary
 
 The article "Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”", written by J. Cameron Thrash et al, is about investigating the roles of uncultivated bacterioplanktion lineages in the northern Gulf of Mexico. The bacterioplankton of interest are collected in hypoxic "dead zones", where there is low levels of oxygen. In the study, they used meta-genomic and meta-transcriptomic analyses to reconstruct the genomes and identify the metabolic functions of the microbial groups. These microbes can usually be difficult to study in lab cultures. The main concepts used in this study are: meta-genomic assembly, binning of assembly, phylogenetic placement and RNA analysis from the expressed genomes that were assembled. High-quality genome bins were recovered from several uncultivated microbial lineages, such as Marine Group II Euryarchaeota, SAR404, SAR202, and candidate phyla such as Parcubacteria and Peregrinibacteria. The gene expression analysis identified pathways for aerobic and anaerobic respiration, carbon degradation, nitrogen and sulfur cycling. See the results from the article for more details about the phylogeny and metabolic pathways of the bacterioplankton in the study.
 
 
-3. Overview of Work Sessions
+# 3. Overview of Work Sessions
 
 (Details of the sessions can be found further down)
 | Day(s) | Time | Work session started                          |
@@ -31,7 +32,7 @@ The article "Metabolic Roles of Uncultivated Bacterioplankton Lineages in the No
 | 25/4   | 4 h  | Binning                                       |
 | 28/4   | 4 h  | Bin quality assessment + annotation           |
 | 02/5   | 4 h  | Phylogeny                                     |
-| 09/5   | 4 h  | - (This may be the actual RNA Mapping)        |
+| 09/5   | 4 h  | Abundance and metabolic pathway analysis      |
 | 20/5   | 4 h  | RNA Mapping                                   |
 | 23/5   | 4 h  | Wiki                                          |
 | 28/5   | 8 h  | Project Presentation                          |
@@ -39,7 +40,7 @@ The article "Metabolic Roles of Uncultivated Bacterioplankton Lineages in the No
 Notes: Once a work session is started, it is optimal that it is completed before next work session starts. The plan and deadlines may change during the project.
 
 
-4. Work Session Details and Software
+# 4. Work Session Details and Software
 
 Notes: Some software usage will be determined during the project since it may facilitate the project when the TAs have experience with software during the work sessions. Since this is a metagenomic assembly study, software which are customized for this may be preferable. Most of the analyses will be run on the cluster within Uppmax.
 
@@ -68,7 +69,7 @@ Assembled sequences are grouped into genomes based on similarities. A tool for b
 
 Evaluation of completeness and contamination of bins can be done with CheckM and can take some time to run (2h).
 
-Annotating genes and prediction of functions can be done with Prokka which combines different tools for prokayotic annotation (or EggNOGmapper can be useful with all organisms and for deeper analysis, as it can reveal KEGG pathways). 
+Annotating genes and prediction of functions can be done with Prokka which combines different tools for prokayotic annotation, but Prokka is also useful for archaeal and viral genomes. 
 
 02/5 Phylogeny:
 
@@ -76,7 +77,11 @@ Construction of phylogenetic trees will determine evolutionary relationships bet
 
 IGV or ACT can be used for visualisation of the results and will probably be tested for this purpose, but otherwise R is an option. 
 
-09/5 or 20/5 RNA Mapping:
+09/5 Abundance and Metabolic pathway analysis:
+
+Eggnog mapper will be used for metabolic pathway analysis and BWA DNA alignment will be used to calculate the abundance of the organism to each sample. 
+
+20/5 RNA Mapping:
 
 It is preferable that annotating and phylogeny is finished before RNA Mapping since it will give insight in what genes/functions are involved in specific pathways. Phylogeny will give further insight in who (what organism) is doing what.
 
@@ -114,16 +119,23 @@ Map of local repository folder structure:
 📁 Genome_Analyses/
 ├── 📁analyses
 │   ├── 📁01_preprocessing
-│   │   ├── 📁trimming_software
-│   │   ├── 📁fastqc_raw
-│   │   │   └── (fastqc_report.txt)
-│   │   └── 📁fastqc_trim
-│   │       └── (fastqc_report.txt)
+│   │   ├── FastQC reports before and after trimming of DNA and RNA reads.
 │   ├── 📁02_genome_assembly
-│   │   ├── (assembly_softwareA_settingsX)
-│   │   └── (assembly_softwareB_settingsX)
-│   └── 📁03_structural_annotation
-│       └── (annotation_software_settingsX)
+│   │   ├── Megahit assembly
+│   │   └── Quast evaluation of assembly
+│   ├── 📁03_structural_annotation
+│   │   ├── DNA mapping and depth file
+│   │   ├── Metabat bins
+│   │   ├── Checkm evaluation of the bins
+│   │   ├── Prokka annotation of selected bins
+│   │   └── GTDB-Tk phylogeny of selected bins
+│   ├── 📁04_functional_annotation
+│   │   ├── RNA mapping of selected bins
+│   │   └── HTSeq
+│   ├── 📁05_abundance_analysis
+│   │   └── DNA alignment 
+│   ├── 📁06_metabolic_pathways
+│   │   └── Eggnog mapping
 ├── 📁code
 │   ├── (script.sh)
 ├── 📁data
@@ -131,3 +143,8 @@ Map of local repository folder structure:
     ├── 📁raw_data
     └── 📁trimmed_data
 ```
+
+# 6. Reproducibility
+
+- The scripts used in the analysis are stored in a "code" folder that will be uploaded on GitHub.
+- The raw data is not uploaded on GitHub due to its size but is accessible on Uppmax. 
