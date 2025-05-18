@@ -147,4 +147,5 @@ Map of local repository folder structure:
 # 6. Reproducibility
 
 - The scripts used in the analysis are stored in a "code" folder that will be uploaded on GitHub.
+- All analyses were performed on the Uppmax servers
 - The raw data is not uploaded on GitHub due to its size but is accessible on Uppmax. 
