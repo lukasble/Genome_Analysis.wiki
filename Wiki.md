@@ -1,4 +1,5 @@
-Welcome to the Genome_Analysis wiki! This project aims to reproduce and explore the results of the following article: 
+# Welcome to the Genome_Analysis wiki!
+The following page is dedicated to step by step go through the performed analysis. The project aims to reproduce and explore the results of the following article: 
 
 **“Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico ‘Dead Zone’”**  
 by J. Cameron Thrash et al. 2017
@@ -57,6 +58,10 @@ Output Reports Generated:
 - HTML Report: Interactive quality report.
 - ZIP Archive: Raw data files for the report.
 
+Biological Relevance - FastQC and Trimmomatic:
+
+High-quality reads ensures that the data in the downstream analyses is accurate, since high-quality reads allow for better detection of reads, which will be of importance when interpreting metabolic capabilities of the organisms. Trimming the reads reduces sequencing artifacts that can lead to unreliable conclusions. 
+
 **Trimmomatic**:
 
 The next step is to clean up the uncertain regions from the FastQ file. The low-quality regions are identified by the based on the Phred quality score and analyse the quality by using a window of (your choice) 4 bases. The software calculates the average Phred score in that window and the average score is calculated over the sequence as the window "slides" over it. If the average quality score is below a threshold is trims the read from that point. It is possible to specify how much should be removed (100 bases for example). The software also removes adapters that are still present in the reads and can discard reads that have been trimmed that do not reach a certain length, like for example 50 bases.  
@@ -78,6 +83,8 @@ Quality Trimming:
 
 Paired Output: Generates separate files for paired and unpaired reads.
 
+Trimmomatic Biological Relevance:
+
 **FastQC** (again):
 
 It is recommended to run FastQC again to check if the results from Trimmomatic are valid.
@@ -86,7 +93,7 @@ It is recommended to run FastQC again to check if the results from Trimmomatic a
 
 The assembly with Megahit do the assembling based on overlapping sequences between reads called k-mers. The k-mers form a the Bruijn graph where the k-mers works like nodes and the edges are the overlaps between the k-mers. The k stands for the length of the k-mer sequence. There are multiple ways to remove errors like: Tip Removal - Dead end branches are removed, Bubble Removal - Merging of parallel paths, Chimeric - Path Removal - Paths which are incorrectly connected are removed. Megahit uses multiple sizes of k-mers by starting with a small size and increasing to a larger size. The small k-mers are meant to capture highly repetitive regions and the larger size will reduce false connections. By combining different k-mers sizes, the algorithm balances sensitivity and accuracy in the assembly. 
 
-MEGAHIT Settings:
+Megahit Settings:
 
 - Input Reads: Paired-end reads from two samples (SRR4342129 and SRR4342133).
 - K-mer Sizes: 41, 61, 81, 101 (multiple k-mer sizes used for optimized assembly, starting from small k-mers for sensitivity and ending with larger k-mers for specificity).
@@ -94,6 +101,10 @@ MEGAHIT Settings:
 - Minimum Contig Length: 1000 bp (contigs shorter than 1000 bp are discarded).
 
 Output: final.contigs.fa is the main file containing all the assembled contigs in FASTA format. 
+
+Biological Relevance - Megahit Assembly:
+
+The short reads are reconstructed to long genomic sequences through the assembly, which is a representation of the genomes from the organisms in the samples. The reconstruction of the genomes provides insight of the metabolic functions for the organisms in its entirety.
 
 **BWA DNA-mapping**:
 
@@ -147,6 +158,10 @@ Parameters:
 - minContig 1500: Only includes contigs ≥ 1500 bp in bins.
 
 Output: Multiple bin files (each representing a predicted genome).
+
+Biological Relevance - Metabat Binning and CheckM quality evaluation:
+
+By dividing groups of assembled contigs into different bins, with each represents an organism and distinct microbial lineage. This step identifies the different microbial species from the samples and allows for further more focused analysis of their separate biological functions.  
 
 **CheckM** quality of binning:
 
@@ -206,6 +221,10 @@ Input: Selected high-quality genome bins (FASTA files).
 
 Output: Annotated files (.gff, .faa, .fna, .gbk, .txt) for each bin.
 
+Biological Relevance - Prokka annotation and GTDB-Tk phylogeny:
+
+The genes have to be annotated to identify and predict their biological function. The phylogenetic analysis classifies the organisms taxonomically and it is very informative of the metabolic pontential of each species and gives evolutionary context.
+
 **GTDB-Tk** phylogeny: 
 
 GTDB-Tk stands for Genome Taxonomy Database Toolkit and is used for classifying genomes and phylogeny using the Genome Taxonomy Database (GTDB). The tool places the genome bins in a standardized phylogenetic framework. It determines the taxonomic classification of the bins based on its database and constructs a phylogenetic tree by using standardized marker genes. The marker genes works as previously described in CheckM and only the high confidence markers are used for classification. The marker genes that are extracted are used to align to a pre-computed GTDB reference and conserved regions are aligned with hidden Markov models. Regions that are poorly aligned are removed. The genomes get inserted into a tree with tools such as FastTree or pplacer, by aligning the marker genes into a pre-computed GTDB reference tree. GTDB-Tk assings taxonomic classification based on each genomes' position in the tree. The standardized GTDB taxonomy follow: Domain > Phylum > Class > Order > Family > Genus > Species. The output files are .tree files that show a complete phylogenetic tree (placement of the genome bins), a .calssification
@@ -237,6 +256,10 @@ Input: Selected high-quality genome bins (FASTA files).
 
 Output: Sorted and indexed BAM files (.bam, .bai) for each genome bin.
 
+Biological Relevance - BWA RNA Mapping and HTSeq read counting:
+
+The RNA mapping identifies which gene that is actively transcribing indicating biological functions and metabolic pathways. It gives insight in which environments what biological functions seem to be of importance for the organism's survival and their ecological function.
+
 **HTSeq**
 
 HTSeq-Count is used for counting reads mapped to genomic features and is a tool typically for RNA-Seq analysis. It takes the BAM files generated from the mapped RNA alignment and the GFF file from Prokka, and the script specifically uses Coding DNA Sequences (CDS) to count reads mapped to them. For each mapped read in the BAM file, HTSeq checks if the read overlaps with a CDS in the GFF file. The reads is assigned to the CDS if it overlaps with it and the read is only counted once. There are multiple modes for counting such as "union", when a read is counted if it overlap any part of a CDS and other modes such as if the read is counted only if it completely overlaps a CDS. The output is a simple text file where each line contain the CDS ID and the number of reads mapped to that gene. It directly quantifies the number of RNA reads that are expressed by the gene from the genome. 
@@ -266,6 +289,10 @@ Input: Protein sequences (FAA files) from Prokka-annotated bins.
 
 Output: Annotation files (*.annotations) and a summary file listing bin, KEGG Pathways, EC Numbers, and descriptions.
 
+Biological Relevance - Eggnog Mapper metabolic pathways:
+
+This is the final step to identify the metabolic pathways associated to each genome. 
+
 **BWA DNA Mapping** for Abundance Analysis:
 
 The abundance analysis is performed to quantify the relative abundance of microbial genomes. The same 14 selected previous bins are used here to do the read mapping. The proportion of reads that map to each bin shows the abundance of that genome within the sample. The analysis starts by aligning the DNA reads to the genome bins using BWA and this is done separately with each sample to each bin. How many reads that align to each bin is calculated and for each bin in each sample, the following values are calculated: Total Reads (In the sample), Mapped reads (amount of reads that are aligned to the sequence in a bin) and mapped percentage (Mapped Reads/ Total Reads). The proportion of mapped reads in each bin gives an indication of the relative abundance in each sample. Higher percent of mapped reads to a bin suggest that the genome is more abundant in that sample. Factors that can affect the quality of the mapping: Bin completeness, bin contamination, genome complexity, sequencing error and unrepresented genomes.    
@@ -284,6 +311,10 @@ Calculation:
 Input: Trimmed paired-end DNA reads (two samples) and genome bins (FA files).
 
 Output: Summary file listing Sample, Bin, Total Reads, Mapped Reads, and Mapped Percentage.
+
+Biological Relevance - BWA DNA Mapping Abundance Analysis:
+
+This analysis determines the relative abundance of each species in the samples. This identifies the dominant species from the samples taken in different environments. 
 
 <Find out which of the raw data was taken from which location, online!!!>
 
