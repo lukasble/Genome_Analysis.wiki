@@ -4,9 +4,9 @@ The following page is dedicated to step by step go through the performed analysi
 **“Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico ‘Dead Zone’”**  
 by J. Cameron Thrash et al. 2017
 
-The completed basic analysis will contain final results of the data obtained from the samples, such as Taxonomic ID - Phylogenetic placement of bins, functional annotation and analysis of expression levels.
+The basic analysis explores what organisms exist and their expressed genes in two different locations. The first location at site D1 (SRR4342129) <ADD INFORMATION!!> . The complete basic analysis contains the final results of the data obtained from the samples, such as Taxonomic ID - Phylogenetic placement of bins, functional annotation and analysis of expression levels.
 
-The extra analysis will explore the abundance of different organisms taken from different samples (with different oxygen levels such as hypoxic and anoxic). Another extra analysis will look at metabolic pathways that will be reconstructed for chosen bins.
+The extra analysis will explore the abundance of organisms taken from different samples (with different oxygen levels such as hypoxic levels and normal levels). Another extra analysis will look at metabolic pathways that will be reconstructed for chosen bins.
 
 ## Project Timeline
 **Start:** April 3  
@@ -67,6 +67,7 @@ High-quality reads ensures that the data in the downstream analyses is accurate,
 The next step is to clean up the uncertain regions from the FastQ file. The low-quality regions are identified by the based on the Phred quality score and analyse the quality by using a window of (your choice) 4 bases. The software calculates the average Phred score in that window and the average score is calculated over the sequence as the window "slides" over it. If the average quality score is below a threshold is trims the read from that point. It is possible to specify how much should be removed (100 bases for example). The software also removes adapters that are still present in the reads and can discard reads that have been trimmed that do not reach a certain length, like for example 50 bases.  
 
 Trimmomatic Settings:
+
 Mode: Paired-end (PE) mode for paired-end RNA reads.
 Adapter Removal: ILLUMINACLIP (TruSeq3-PE.fa), with settings:
 
