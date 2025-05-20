@@ -44,12 +44,13 @@ Notes: Once a work session is started, it is optimal that it is completed before
 
 Notes: Some software usage will be determined during the project since it may facilitate the project when the TAs have experience with software during the work sessions. Since this is a metagenomic assembly study, software which are customized for this may be preferable. Most of the analyses will be run on the cluster within Uppmax.
 
-03/4 Project Plan:
+
+**03/4 Project Plan:**
 
 The plan will be finished and uploaded to Github by the date. It will define aims, tools and steps in the project.
 
 
-10/4 Quality assessment and Assembly:
+**10/4 Quality assessment and Assembly:**
 
 Before assembly, it will be useful to use software FastQC to assess the quality of the reads in the data. Bases may have to be removed which are not good enough. Trimmomatic can be used remove adapters or low quality base-calls from the read, however the data for DNA should already be trimmed.
 
@@ -60,28 +61,28 @@ Short read sequences are assembled into longer sequences as part of the reconstr
 To test assembly quality, software like QUAST can be used with or without reference and can accept multiple assemblies.
 
 
-25/4 Binning:
+**25/4 Binning:**
 
 Assembled sequences are grouped into genomes based on similarities. A tool for binning is Metabat (Meta-genomics).
 
 
-28/4 Bin quality assessment + annotation: 
+**28/4 Bin quality assessment + annotation:** 
 
 Evaluation of completeness and contamination of bins can be done with CheckM and can take some time to run (2h).
 
 Annotating genes and prediction of functions can be done with Prokka which combines different tools for prokayotic annotation, but Prokka is also useful for archaeal and viral genomes. 
 
-02/5 Phylogeny:
+**02/5 Phylogeny:**
 
 Construction of phylogenetic trees will determine evolutionary relationships between the constructed genomes. For construction of trees, tools such as GTDB-Tk can be used (works well with metagenome-assembled genomes).
 
 IGV or ACT can be used for visualisation of the results and will probably be tested for this purpose, but otherwise R is an option. 
 
-09/5 Abundance and Metabolic pathway analysis:
+**09/5 Abundance and Metabolic pathway analysis:**
 
 Eggnog mapper will be used for metabolic pathway analysis and BWA DNA alignment will be used to calculate the abundance of the organism to each sample. 
 
-20/5 RNA Mapping:
+**20/5 RNA Mapping:**
 
 It is preferable that annotating and phylogeny is finished before RNA Mapping since it will give insight in what genes/functions are involved in specific pathways. Phylogeny will give further insight in who (what organism) is doing what.
 
@@ -91,11 +92,11 @@ For post mapping, SAMtools provide utilities such as sorting, merging etc.
 
 HTSeq or featureCounts can be used to count reads that map on genomic features, after mapping RNA reads.
 
-23/5 Wiki:
+**23/5 Wiki:**
 
 Documentation of methods and results in the Github wiki. A log can be used for daily/weekly updates in a README file. Scripts, interpretations and methods should be uploaded to the GitHub Wiki.
 
-28/5 Project Presentation:
+**28/5 Project Presentation:**
 
 Final presentation of the project and the results.
 
