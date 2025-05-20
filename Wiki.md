@@ -4,9 +4,9 @@ The following page is dedicated to step by step go through the performed analysi
 **“Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico ‘Dead Zone’”**  
 by J. Cameron Thrash et al. 2017
 
-The basic analysis explores what organisms exist and their expressed genes in two different locations. The first location at site D1 (SRR4342129) <ADD INFORMATION!!> . The complete basic analysis contains the final results of the data obtained from the samples, such as Taxonomic ID - Phylogenetic placement of bins, functional annotation and analysis of expression levels.
+See the project plan for more details and the aim of the analysis. 
 
-The extra analysis will explore the abundance of organisms taken from different samples (with different oxygen levels such as hypoxic levels and normal levels). Another extra analysis will look at metabolic pathways that will be reconstructed for chosen bins.
+The first DNA sample (SRR4342129) at site D1 was taken from a location with 4.12 mg/L oxygen levels (normoxic) and the second DNA Sample (SRR4342133) was taken from site D3 with oxygen levels 0.4 mg/L. To explore the expressions from the genes, RNA samples were collected (SRR4342137 - D1 and SRR4342139 - D3). The complete analysis contains the final results of the data obtained from the samples, such as Taxonomic ID - Phylogenetic placement of bins, functional annotation and analysis of expression levels. The analysis will also explore the abundance of organisms taken from different samples (with different oxygen levels such as hypoxic and normal levels) and will look at metabolic pathways that will be reconstructed for chosen bins.
 
 ## Project Timeline
 **Start:** April 3  
@@ -20,7 +20,7 @@ The extra analysis will explore the abundance of organisms taken from different 
 | `code/` | Contains all bash scripts used during the project (Uploaded to Github) |
 | `analyses/` | Output files from preprocessing, assembly, annotation, etc. |
 | `data/` | Linked input data |
-| `README_log.md` | Progress updates and notes |
+| `README_log.md` | Progress updates|
 
 Note: Only the code folder is currently uploaded to Github. See the projectplan for a more in depth folder structure.
 
@@ -38,7 +38,7 @@ Note: Only the code folder is currently uploaded to Github. See the projectplan 
 - **HTSeq** - Read counting to genomic feature
 
 
-**The first step** Is to obtain the data on a large server with a lot of memory. Next, soft link the collected DNA and RNA sequences from the shared common space to your personal space. It can look like this (Uppmax): "ln -s /proj/uppmax2025-3-3/Genome_Analysis/3_Thrash_2017/DNA_trimmed raw_data/" and it facilitates working with large files without taking up your personal space on the server. The same should be done with the map RNA_untrimmed data. When using a server make sure that memory for file size is not a problem and the software under "Tools used" are avaliable.
+**The first step** Is to obtain the data on a large server with a lot of memory. Next, soft link the collected DNA (SRR4342129 and SRR4342133) and RNA (SRR4342137 and SRR4342139) sequences from the shared common space to your personal space. It can look like this (Uppmax): "ln -s /proj/uppmax2025-3-3/Genome_Analysis/3_Thrash_2017/DNA_trimmed raw_data/" and it facilitates working with large files without taking up your personal space on the server. The same should be done with the map RNA_untrimmed data. When using a server make sure that memory for file size is not a problem and the software under "Tools used" are avaliable.
 
 The analysis can be performed in the following order of softwares.
 
@@ -50,8 +50,9 @@ The first software used is called FastQC and is used to evaluate the quality of 
 
 FastQC Settings:
 
-- Output Directory: Specified for FastQC results.
-- Input Files: All .fastq.gz files (compressed FastQ files) were analyzed.
+Input Files: 
+
+- All .fastq.gz files (compressed FastQ files) were analyzed.
 
 Output Reports Generated:
 
@@ -317,5 +318,4 @@ Biological Relevance - BWA DNA Mapping Abundance Analysis:
 
 This analysis determines the relative abundance of each species in the samples. This identifies the dominant species from the samples taken in different environments. 
 
-<Find out which of the raw data was taken from which location, online!!!>
 
