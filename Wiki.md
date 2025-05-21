@@ -65,7 +65,7 @@ High-quality reads ensures that the data in the downstream analyses is accurate,
 
 **Trimmomatic**:
 
-The next step is to clean up the uncertain regions from the FastQ file. The low-quality regions are identified by the based on the Phred quality score and analyse the quality by using a window of (your choice) 4 bases. The software calculates the average Phred score in that window and the average score is calculated over the sequence as the window "slides" over it. If the average quality score is below a threshold is trims the read from that point. It is possible to specify how much should be removed (100 bases for example). The software also removes adapters that are still present in the reads and can discard reads that have been trimmed that do not reach a certain length, like for example 50 bases.  
+The next step is to clean up the uncertain regions from the FastQ file. The low-quality regions are identified by the based on the Phred quality (which is translated from the ASCII quality score in the FASTQ file) score and analyse the quality by using a window of (your choice) 4 bases. The software calculates the average Phred score in that window and the average score is calculated over the sequence as the window "slides" over it. If the average quality score is below a threshold is trims the read from that point. It is possible to specify how much should be removed (100 bases for example). The software also removes adapters that are still present in the reads and can discard reads that have been trimmed that do not reach a certain length, like for example 50 bases.  
 
 Trimmomatic Settings:
 
@@ -97,16 +97,35 @@ The assembly with Megahit do the assembling based on overlapping sequences betwe
 
 Megahit Settings:
 
-- Input Reads: Paired-end reads from two samples (SRR4342129 and SRR4342133).
 - K-mer Sizes: 41, 61, 81, 101 (multiple k-mer sizes used for optimized assembly, starting from small k-mers for sensitivity and ending with larger k-mers for specificity).
 - K-min-1pass: Enables a single pass for each k-mer size for faster processing.
 - Minimum Contig Length: 1000 bp (contigs shorter than 1000 bp are discarded).
 
+Input: Paired-end reads from the two samples (SRR4342129 and SRR4342133).
 Output: final.contigs.fa is the main file containing all the assembled contigs in FASTA format. 
 
 Biological Relevance - Megahit Assembly:
 
 The short reads are reconstructed to long genomic sequences through the assembly, which is a representation of the genomes from the organisms in the samples. The reconstruction of the genomes provides insight of the metabolic functions for the organisms in its entirety.
+
+**Quast**
+
+QUAST (QUality ASsessment Tool) is used after the genome assembly to evaluate the quality of the contigs. It provides metrics, such as: N50, total length, number of contigs, largest contig and GC content. These metrics are important to determine how complete and accurate the assembly is. This is critical before moving forward with downstream analyses like binning and annotation.
+
+QUAST calculates the N50, that is the length of the contig at which 50% of the total assembly length is contained in contigs of that length or longer. Higher N50 value generally indicates more contiguous assembly. It also reports the total number of contigs, which is used to assess fragmentation and GC content, that can provide information about the origin of the DNA sequences.
+
+QUAST can operate in both reference-based and reference-free modes. This project deals with metagenomes and could contain organisms without a close reference genome and therefore QUAST was used in reference-free mode, which evaluates assembly statistics based on the contigs alone.
+
+QUAST Settings:
+
+- Mode: Reference-free.
+
+Input: final.contigs.fa — the assembled contigs file from MEGAHIT.
+Output: HTML and text summary reports (report.html, report.txt) containing the assembly metrics.
+
+Biological Relevance – QUAST Assembly Quality Control:
+
+Assessing the quality of the assembled metagenomes is highly important before making any biological interpretation. Assemblies of poor quality with many short, fragmented contigs can lead to incorrect binning and annotation. By evaluating the quality with QUAST metrics, it ensures a robust foundation for downstream analyses like correct annotations.
 
 **BWA DNA-mapping**:
 
