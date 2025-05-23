@@ -46,7 +46,7 @@ The analysis can be performed in the following order of softwares.
 
 **FastQC**:
 
-The first software used is called FastQC and is used to evaluate the quality of the reads. The reads were created with Illumina and are short paired ends reads. FastQC provides a detailed report on quality aspects of the reads as it reads raw FASTQ files. There is quality score (ASCII) in the FastQ files, as each base in the sequence is represent by a sign such as "*","+" or "!" etc, in a separate part of the file. The symbols represents a numeric value, for example "!" has an ASCII value of 33 which translate in Phred score to 0. A Phred score of 0 is a very low confidence and is uncertain to be sequenced correctly. FastQC do this and more evaluations as for example checking for adapter contamination (common in short reads). This is important for the next step as the RNA reads have not been trimmed and before that the reads have to through the evaluation to remove uncertain regions. The DNA reads were already trimmed which should lead to good quality results with FastQC but are checked anyway as a quality control. 
+The first software used is called FastQC and is used to evaluate the quality of the reads. The reads were created with Illumina and are short paired ends reads. FastQC provides a detailed report on quality aspects of the reads as it reads raw FASTQ files. There is quality score (ASCII) in the FastQ files, as each base in the sequence is represent by a sign such as "*","+" or "!" etc, in a separate part of the file. The symbols represents a numeric value, for example "!" has an ASCII value of 33 which translate in Phred score to 0. A Phred score of 0 is a very low confidence and is uncertain to be sequenced correctly. FastQC do this and more evaluations as for example checking for adapter contamination (common in short reads). This is important for the next step as the RNA reads have not been trimmed and before that the reads have to through the evaluation to remove uncertain regions. The DNA reads were already trimmed which should lead to good quality results with FastQC but were checked anyway as a quality control. As expected, the resulting html files shows per base sequence quality in a boxplot, with a larger part from the untrimmed RNA reads being in the red area. The DNA reads are already trimmed and the FastQC report showed good quality of those reads. 
 
 FastQC Settings:
 
@@ -65,7 +65,7 @@ High-quality reads ensures that the data in the downstream analyses is accurate,
 
 **Trimmomatic**:
 
-The next step is to clean up the uncertain regions from the FastQ file. The low-quality regions are identified by the based on the Phred quality (which is translated from the ASCII quality score in the FASTQ file) score and analyse the quality by using a window of (your choice) 4 bases. The software calculates the average Phred score in that window and the average score is calculated over the sequence as the window "slides" over it. If the average quality score is below a threshold is trims the read from that point. It is possible to specify how much should be removed (100 bases for example). The software also removes adapters that are still present in the reads and can discard reads that have been trimmed that do not reach a certain length, like for example 50 bases.  
+The next step is to clean up the uncertain regions from the RNA reads. The low-quality regions are identified by the score based on the Phred quality (which is translated from the ASCII quality score in the FASTQ file) and it is analysed by using a window of (your choice) 4 bases. The software calculates the average Phred score in that window and the average score is calculated over the sequence as the window "slides" over it. If the average quality score is below a threshold, it trims the read from that point. It is possible to specify how much should be removed (100 bases for example). The software also removes adapters that are still present in the reads and can discard reads that have been trimmed and do not reach a certain length, like for example 50 bases (depends on the threshold).  
 
 Trimmomatic Settings:
 
@@ -89,11 +89,11 @@ Trimmomatic Biological Relevance:
 
 **FastQC** (again):
 
-It is recommended to run FastQC again to check if the results from Trimmomatic are valid.
+It is recommended to run FastQC again to check if the results from Trimmomatic are valid. The report showed that the the trimmed RNA reads were in the green part of the graph in the FASTQC html report. 
 
 **Megahit** assembly:
 
-The assembly with Megahit do the assembling based on overlapping sequences between reads called k-mers. The k-mers form a the Bruijn graph where the k-mers works like nodes and the edges are the overlaps between the k-mers. The k stands for the length of the k-mer sequence. There are multiple ways to remove errors like: Tip Removal - Dead end branches are removed, Bubble Removal - Merging of parallel paths, Chimeric - Path Removal - Paths which are incorrectly connected are removed. Megahit uses multiple sizes of k-mers by starting with a small size and increasing to a larger size. The small k-mers are meant to capture highly repetitive regions and the larger size will reduce false connections. By combining different k-mers sizes, the algorithm balances sensitivity and accuracy in the assembly. 
+The assembly with Megahit is based on overlapping sequences between reads called k-mers. The k-mers form a the Bruijn graph where the k-mers works like nodes and the edges are the overlaps between the k-mers. The k stands for the length of the k-mer sequence. There are multiple ways to remove errors like: Tip Removal - Dead end branches are removed, Bubble Removal - Merging of parallel paths, Chimeric - Path Removal - Paths which are incorrectly connected are removed. Megahit uses multiple sizes of k-mers by starting with a small size and increasing to a larger size. The small k-mers are meant to capture highly repetitive regions and the larger size will reduce false connections. By combining different k-mers sizes, the algorithm balances sensitivity and accuracy in the assembly. When the assembly was completed, the next is to evaluate it with Quast.
 
 Megahit Settings:
 
